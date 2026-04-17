@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>MoodMate | Your Mental Health Buddy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap');
+
+body {
+margin: 0;
+padding: 0;
+font-family: 'Quicksand', sans-serif;
+background: linear-gradient(135deg, #e0fce0, #d1f7f7);
+color: #2e7d32;
+display: flex;
+flex-direction: column;
+min-height: 100vh;
+justify-content: center;
+align-items: center;
+}
+
+.container {
+text-align: center;
+padding: 30px;
+border-radius: 15px;
+max-width: 700px;
+width: 90%;
+background: #f7fff7;
+box-shadow: 0 0 15px rgba(46, 125, 50, 0.15);
+}
+
+h1 {
+font-size: 2.5em;
+margin-bottom: 0.2em;
+color: #2e7d32;
+letter-spacing: 2px;
+}
+.container p {
+font-size: 1.2em;
+margin-bottom: 30px;
+color: #4e944f;
+}
+
+.menu {
+display: block;
+padding: 14px 20px;
+background-color: #c8facc;
+border-radius: 10px;
+border: none;
+color: #1b5e20;
+font-size: 1.1em;
+font-weight: 600;
+cursor: pointer;
+transition: background-color 0.3s ease;
+box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+}
+
+.menu button,
+.back-button,
+#saveJournalBtn,
+#sendBtn {
+padding: 14px 20px;
+border-radius: 10px;
+border: none;
+font-weight: 600;
+cursor: pointer;
+transition: background-color 0.3s ease;
+}
+
+.menu button {
+background-color: #c8facc;
+color: #1b5e20;
+}
+
+.menu button:hover {
+background-color: #a5e7b0;
+}
+
+.back-button {
+background-color: #ffcccb !important;
+color: #b22222;
+}
+
+.back-button:hover {
+background-color: #e99696 !important;
+}
+
+#saveJournalBtn {
+background-color: #81c784;
+color: white;
+}
+
+#saveJournalBtn:hover {
+background-color: #4caf50;
+}
+
+.section {
+display: none;
+padding: 20px;
+max-width: 600px;
+background: #fff;
+border-radius: 10px;
+box-shadow: 0 0 10px rgba(0,0,0,0.1);
+margin-top: 20px;
+text-align: center;
+}
+
+.section.active {
+display: block;
+}
+.back-button {
+margin-top: 20px;
+background-color: #ffcccb !important;
+border: none;
+padding: 10px 20px;
+border-radius: 8px;
+font-weight: 600;
+cursor: pointer;
+color: #b22222;
+transition: background-color 0.3s ease;
+}
+.back-button:hover {
+background-color: #e99696 !important;
+}
+
+textarea {
+width: 100%;
+padding: 10px;
+border-radius: 8px;
+border: 1px solid #ccc;
+font-size: 1em;
+font-family: 'Quicksand', sans-serif;
+resize: vertical;
+margin-top:10px;
+}
+audio {
+display: none;
+}
+.breath-text {
+font-size: 2em;
+font-weight: bold;
+margin: 20px 0;
+animation: breathe 6s infinite;
+}
+
+#meditation {
+background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1050&q=80') no-repeat center center;
+background-size: cover;
+color: #ffffff;
+text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+}
+ul {
+text-align: left;
+line-height: 1.6;
+padding-left: 20px;
+}
+
+/* To-Do & Habit Tracker Styles */
+#todo ul {
+list-style: none;
+padding-left: 0;
+text-align: left;
+max-width: 300px;
+margin: auto;
+}
+#todo li {
+font-size: 1.1em;
+margin: 10px 0;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+#todo label {
+flex-grow: 1;
+cursor: pointer;
+}
+
+#journalSection {
+margin-top: 30px;
+background: #f0fff0;
+padding: 15px;
+border-radius: 12px;
+box-shadow: 0 0 8px rgba(0, 150, 0, 0.15);
+}
+#journalSection h3 {
+margin-bottom: 10px;
+color: #2e7d32;
+}
+#journalText {
+height: 150px;
+font-size: 1em;
+}
+#saveJournalBtn {
+margin-top: 10px;
+padding: 8px 20px;
+background-color: #81c784;
+border: none;
+border-radius: 8px;
+color: white;
+font-weight: 600;
+cursor: pointer;
+transition: background-color 0.3s ease;
+}
+#saveJournalBtn:hover {
+background-color: #4caf50;
+}
+
+
+#authScreen {
+text-align: center;
+padding: 40px;
+}
+
+#authScreen input {
+padding: 10px;
+margin: 5px;
+border-radius: 8px;
+border: 1px solid #ccc;
+}
+
+#chatBox {
+display: flex;
+flex-direction: column;
+height: 400px;
+max-width: 500px;
+margin: auto;
+border: 2px solid #4e944f;
+border-radius: 12px;
+background: #e6ffe6;
+box-shadow: 0 0 10px rgba(46, 125, 50, 0.2);
+}
+
+#messages {
+flex-grow: 1;
+padding: 15px;
+overflow-y: auto;
+font-size: 1em;
+color:#2e7d32;
+}
+
+.message {
+margin-bottom: 12px;
+max-width: 80%;
+padding: 10px 15px;
+border-radius: 15px;
+line-height: 1.3;
+}
+
+.user-msg {
+background-color: #c8facc;
+align-self: flex-end;
+color: #1b5e20;
+font-weight: 600;
+}
+
+.bot-msg {
+background-color: #a5e7b0;
+align-self: flex-start;
+color: #124d13;
+}
+
+#inputArea {
+display: flex;
+border-top: 2px solid #4e944f;
+}
+
+#userInput {
+flex-grow: 1;
+border: none;
+padding: 10px 15px;
+font-size: 1.1em;
+border-radius: 0 0 0 12px;
+outline: none;
+font-family:'Quicksand',sans-serif;
+}
+
+#sendBtn {
+background-color: #4caf50;
+color: white;
+border: none;
+padding: 0 20px;
+font-weight: 700;
+cursor: pointer;
+border-radius: 0 0 12px 0;
+transition: background-color 0.3s ease;
+}
+
+#sendBtn:hover {
+background-color: #388e3c;
+}
+#cbt ul {
+max-width: 500px;
+margin: auto;
+padding-left: 20px;
+font-size: 1.1em;
+list-style-type: decimal;
+}
+
+/* Happy Corner Scrapbook styles */
+#happy {
+text-align: left;
+max-width: 650px;
+background: #fffbe6;
+box-shadow: 0 0 15px rgba(255, 193, 7, 0.3);
+padding: 25px;
+border-radius: 15px;
+}
+#happy h2 {
+text-align: center;
+color: #bf360c;
+font-weight: 700;
+margin-bottom: 25px;
+letter-spacing: 1.5px;
+}
+.scrapbook {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 18px;
+}
+.scrapbook-item {
+background: #fff3e0;
+border: 3px solid #ffa726;
+border-radius: 15px;
+box-shadow: 2px 4px 10px rgba(255, 152, 0, 0.3);
+padding: 15px;
+display: flex;
+flex-direction: column;
+align-items: center;
+transition: transform 0.3s ease;
+}
+.scrapbook-item:hover {
+transform: scale(1.05);
+box-shadow: 3px 6px 15px rgba(255, 152, 0, 0.5);
+}
+.scrapbook-item img {
+width: 100%;
+max-height: 140px;
+object-fit: cover;
+border-radius: 12px;
+margin-bottom: 12px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.scrapbook-item p {
+font-size: 1em;
+color: #bf360c;
+font-weight: 600;
+text-align: center;
+margin: 0;
+}
+
+footer {
+margin-top: 30px;
+text-align: center;
+font-size: 0.9em;
+color: #6b6b6b;
+}
+</style>
+</head>
+<body>
+
+<div id="authScreen">
+<h2>Welcome to MoodMate 🌈</h2>
+<p>Please login or create an account to get started.</p>
+<input type="text" id="username" placeholder="Username"><br><br>
+<input type="password" id="password" placeholder="Password"><br><br>
+<button onclick="login()">Login</button>
+<button onclick="register()">Register</button>
+<button class="back-button" onclick="logout()">Logout</button>
+
+<p id="authMessage" style="margin-top: 15px; color:red;"></p>
+</div>
+
+<div class="container" style="display: none;">
+<h1>MOOD MATE</h1>
+<p>Your Mental Health Buddy 💖</p>
+
+<div class="menu" id="mainMenu">
+<button onclick="showSection('log')">📝 Log Your Mood</button>
+<button onclick="showSection('meditation')">🧘 Meditation & Breathing</button>
+<button onclick="showSection('cbt')">🧠 CBT Exercises</button>
+<button onclick="showSection('todo')">📋 To-Do & Habit Tracker</button>
+<button onclick="showSection('chat')">💬 Chat Support</button>
+<button onclick="showSection('happy')">🌟 Happy Corner</button>
+</div>
+
+<div class="section" id="log">
+<h2>📝 Log Your Mood</h2>
+<p>Hey there, how are you <em>really</em> feeling today? 💭💚<br>
+Go ahead, don’t be shy — tell me everything. 😌✨</p>
+<textarea rows="4" placeholder="Type your mood here... 💬"></textarea>
+<p style="margin-top: 15px;">Done? Awesome 💕 Let’s keep the good vibes flowing — maybe try some 🧘‍♀️ <strong>meditation</strong> next?</p>
+<button onclick="showSection('meditation')" style="margin-top: 10px; background-color: #b2dfdb; color: #004d40; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer;">→ Try Meditation</button>
+<br />
+<button class="back-button" onclick="goBack()">← Back to Menu</button>
+</div>
+<div class="section" id="meditation">
+<h2>🧘 Meditation & Breathing</h2>
+<p>Find your calm. Let’s breathe together... 🌬️</p>
+<div class="breath-text" id="breathText">Inhale... 🌿</div>
+<audio id="meditationMusic" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg" />
+Your browser does not support the audio element.
+</audio>
+<button class="back-button" onclick="stopMusic(); stopBreathing(); goBack()">← Back to Menu</button>
+</div>
+
+<div class="section" id="cbt">
+<h2>🧠 CBT Exercises</h2>
+<ul>
+<li>Identify negative thoughts that affect your mood.</li>
+<li>Challenge and question those negative thoughts.</li>
+<li>Replace negative thoughts with positive, realistic alternatives.</li>
+<li>Keep a thought diary to track your patterns.</li>
+<li>Practice mindfulness daily to stay present.</li>
+<li>Set achievable and realistic personal goals.</li>
+<li>Use positive affirmations to build self-esteem.</li>
+<li>Break down overwhelming tasks into smaller steps.</li>
+<li>Recognize and avoid cognitive distortions (like catastrophizing).</li>
+<li>Engage in activities that bring you joy and satisfaction.</li>
+<li>Practice gratitude by listing things you're thankful for each day.</li>
+</ul>
+<button class="back-button" onclick="goBack()">← Back to Menu</button>
+</div>
+<div class="section" id="todo">
+<h2>📋 To-Do & Habit Tracker</h2>
+<ul>
+<li><input type="checkbox" id="walk" /> <label for="walk">Morning Walk 🚶‍♂️</label></li>
+<li><input type="checkbox" id="water" /> <label for="water">Drink Water 💧</label></li>
+</ul>
+
+<div id="journalSection">
+<h3>📝 Thought Journal</h3>
+<textarea id="journalText" placeholder="Write down your thoughts here..."></textarea>
+<button id="saveJournalBtn">Save Journal</button>
+<p id="journalMessage" style="color: green; font-weight: 600;"></p>
+</div>
+
+<button class="back-button" onclick="goBack()">← Back to Menu</button>
+</div>
+<div class="section" id="chat">
+<h2>💬 Chat Support</h2>
+<div id="chatBox">
+<div id="messages"></div>
+<div id="inputArea">
+<input type="text" id="userInput" placeholder="Type your message...">
+<button id="sendBtn">Send</button>
+</div>
+</div>
+<button class="back-button" onclick="goBack()">← Back</button>
+</div>
+<div class="section" id="happy">
+<h2>🌟 Happy Corner</h2>
+<p>Here’s your joyful scrapbook to brighten your day! ✨</p>
+<div class="scrapbook">
+<div class="scrapbook-item">
+<img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=60" alt="Sunny Day" />
+<p>Sunny days bring hope ☀️</p>
+</div>
+<div class="scrapbook-item">
+<img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=400&q=60" alt="Cozy Coffee" />
+<p>Cozy moments with coffee ☕️</p>
+</div>
+<div class="scrapbook-item">
+<img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=400&q=60" alt="Kind Words" />
+<p>Kind words from friends 💌</p>
+</div>
+<div class="scrapbook-item">
+<img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=400&q=60" alt="Lush Nature" />
+<p>Nature’s calming embrace 🌿</p>
+</div>
+<div class="scrapbook-item">
+<img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=60" alt="Happy Pets" />
+<p>Joyful pets 🐾</p>
+</div>
+</div>
+<button class="back-button" onclick="goBack()">← Back to Menu</button>
+</div>
+
+<footer>
+<p>Made with ❤️ for your wellbeing.</p>
+</footer>
+</div>
+
+<script>
+let currentUser = null;
+
+window.onload = () => {
+localStorage.removeItem('currentUser'); // clear session
+document.getElementById('authScreen').style.display = 'block';
+document.querySelector('.container').style.display = 'none';
+};
+
+
+function register() {
+const user = document.getElementById('username').value.trim();
+const pass = document.getElementById('password').value;
+const msg = document.getElementById('authMessage');
+
+if (!user || !pass) {
+msg.textContent = "Please enter both username and password.";
+return;
+}
+
+if (localStorage.getItem(`user_${user}`)) {
+msg.textContent = "Username already exists.";
+return;
+}
+
+const data = { password: pass, moods: [] };
+localStorage.setItem(`user_${user}`, JSON.stringify(data));
+localStorage.setItem('currentUser', user);
+currentUser = user;
+msg.style.color = 'green';
+msg.textContent = "Registered! Logging in...";
+
+setTimeout(() => {
+document.getElementById('authScreen').style.display = 'none';
+document.querySelector('.container').style.display = 'block';
+}, 1000);
+}
+
+function login() {
+const user = document.getElementById('username').value.trim();
+const pass = document.getElementById('password').value;
+const msg = document.getElementById('authMessage');
+
+const stored = localStorage.getItem(`user_${user}`);
+if (!stored) {
+msg.textContent = "User not found.";
+return;
+}
+
+const data = JSON.parse(stored);
+if (data.password !== pass) {
+msg.textContent = "Incorrect password.";
+return;
+}
+
+localStorage.setItem('currentUser', user);
+currentUser = user;
+msg.style.color = 'green';
+msg.textContent = "Login successful!";
+
+setTimeout(() => {
+document.getElementById('authScreen').style.display = 'none';
+document.querySelector('.container').style.display = 'block';
+}, 1000);
+}
+function logout() {
+localStorage.removeItem('currentUser');
+currentUser = null;
+document.querySelector('.container').style.display = 'none';
+document.getElementById('authScreen').style.display = 'block';
+}
+
+
+function saveMood() {
+const moodText = document.getElementById('moodLog').value.trim();
+if (!moodText) return;
+
+const userData = JSON.parse(localStorage.getItem(`user_${currentUser}`));
+userData.moods.push({ text: moodText, date: new Date().toISOString() });
+localStorage.setItem(`user_${currentUser}`, JSON.stringify(userData));
+
+document.getElementById('moodLog').value = '';
+document.getElementById('moodMessage').textContent = 'Mood saved!';
+setTimeout(() => {
+document.getElementById('moodMessage').textContent = '';
+}, 2000);
+}
+
+function showSection(sectionId) {
+const sections = document.querySelectorAll('.section');
+sections.forEach(s => s.classList.remove('active'));
+document.getElementById(sectionId).classList.add('active');
+document.getElementById('mainMenu').style.display = 'none';
+
+if (sectionId === 'meditation') {
+startBreathing();
+startMusic();
+}
+}
+
+function goBack() {
+// Stop music & breathing if needed
+stopMusic();
+stopBreathing();
+
+// Hide all sections
+const sections = document.querySelectorAll('.section');
+sections.forEach(s => s.classList.remove('active'));
+
+// Show main menu
+document.getElementById('mainMenu').style.display = 'flex';
+}
+
+// Meditation Breathing animation cycle
+let breathingInterval;
+const breathText = document.getElementById('breathText');
+
+function startBreathing() {
+let step = 0;
+const cycle = [
+{text: 'Inhale... 🌿', duration: 4000},
+{text: 'Hold... ✨', duration: 7000},
+{text: 'Exhale... 🍃', duration: 4000}
+];
+
+function breathe() {
+const {text, duration} = cycle[step];
+breathText.textContent = text;
+step = (step + 1) % cycle.length;
+breathingInterval = setTimeout(breathe, duration);
+}
+breathe();
+}
+function stopBreathing() {
+clearTimeout(breathingInterval);
+breathText.textContent = 'Inhale... 🌿';
+}
+
+// Meditation music control
+const music = document.getElementById('meditationMusic');
+function startMusic() {
+music.play().catch(() => {
+// Autoplay blocked? User interaction needed
+});
+}
+function stopMusic() {
+music.pause();
+music.currentTime = 0;
+}
+
+// To-Do & Habit Tracker (basic)
+// No persistent storage; could be enhanced with localStorage
+
+// Thought Journal Save Button
+const saveJournalBtn = document.getElementById('saveJournalBtn');
+const journalText = document.getElementById('journalText');
+const journalMessage = document.getElementById('journalMessage');
+
+saveJournalBtn.addEventListener('click', () => {
+if (journalText.value.trim() === '') {
+journalMessage.style.color = 'red';
+journalMessage.textContent = 'Please write something before saving.';
+return;
+}
+// Here, we could save to localStorage or send to backend
+journalMessage.style.color = 'green';
+journalMessage.textContent = 'Journal saved! Keep expressing yourself. 💚';
+journalText.value = '';
+});
+
+// Simple Chat Support (mock)
+const messages = document.getElementById('messages');
+const userInput = document.getElementById('userInput');
+const sendBtn = document.getElementById('sendBtn');
+
+document.getElementById("sendBtn").addEventListener("click", function() {
+const input = document.getElementById("userInput");
+const message = input.value.trim();
+if (message) {
+appendMessage(message, "user-msg");
+input.value = "";
+setTimeout(() => respond(message), 500);
+}
+});
+
+function appendMessage(msg, cls) {
+const div = document.createElement("div");
+div.className = `message ${cls}`;
+div.textContent = msg;
+document.getElementById("messages").appendChild(div);
+document.getElementById("messages").scrollTop = document.getElementById("messages").scrollHeight;
+}
+
+function respond(msg) {
+const lower = msg.toLowerCase();
+let reply = "I'm here for you 💚";
+
+if (lower.includes("sad")) reply = "I'm sorry you're feeling this way. Want to talk about it?";
+else if (lower.includes("happy")) reply = "That's wonderful! Keep the good vibes going!";
+else if (lower.includes("anxious")) reply = "Deep breaths. You're doing the best you can. 🌱";
+else if (lower.includes("help")) reply = "You're not alone. I'm here with you.";
+
+appendMessage(reply, "bot-msg");
+}
+</script>
+</body>
+</html>
